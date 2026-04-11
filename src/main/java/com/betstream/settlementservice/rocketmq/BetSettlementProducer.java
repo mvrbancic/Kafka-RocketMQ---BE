@@ -14,7 +14,7 @@ public class BetSettlementProducer {
 
     private final RocketMQTemplate rocketMQTemplate;
 
-    @Value("${ROCKETMQ_TOPIC_BET_SETTLEMENTS}")
+    @Value("${rocketmq.topic.bet-settlements}")
     private String topic;
 
     public void publish(BetSettlementMessage message) {

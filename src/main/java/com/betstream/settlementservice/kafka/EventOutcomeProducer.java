@@ -14,7 +14,7 @@ public class EventOutcomeProducer {
 
     private final KafkaTemplate<String, EventOutcomeMessage> kafkaTemplate;
 
-    @Value("${KAFKA_TOPIC_EVENT_OUTCOMES}")
+    @Value("${app.kafka.topic.event-outcomes}")
     private String topic;
 
     public void publish(EventOutcomeMessage message) {

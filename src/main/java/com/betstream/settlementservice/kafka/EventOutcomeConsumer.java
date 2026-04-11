@@ -19,7 +19,7 @@ public class EventOutcomeConsumer {
     private final BetMatchingService betMatchingService;
     private final BetSettlementProducer betSettlementProducer;
 
-    @KafkaListener(topics = "${KAFKA_TOPIC_EVENT_OUTCOMES}", groupId = "${KAFKA_CONSUMER_GROUP_ID}")
+    @KafkaListener(topics = "${app.kafka.topic.event-outcomes}", groupId = "${spring.kafka.consumer.group-id}")
     public void consume(EventOutcomeMessage message) {
         log.info("Received event outcome for eventId={}", message.getEventId());
         List<BetSettlementMessage> settlements =

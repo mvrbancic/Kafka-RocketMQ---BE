@@ -33,3 +33,12 @@ rocketmq:
   name-server: localhost:9876
   producer:
     group: bet-settlement-producer-group
+  topic:
+    bet-settlements: bet-settlements
+  consumer:
+    group: bet-settlement-consumer-group
+
+app:
+  kafka:
+    topic:
+      event-outcomes: event-outcomes

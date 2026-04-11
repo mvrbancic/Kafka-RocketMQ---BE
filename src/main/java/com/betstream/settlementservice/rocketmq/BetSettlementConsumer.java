@@ -13,8 +13,8 @@ import org.springframework.stereotype.Component;
 @Slf4j
 @Component
 @RocketMQMessageListener(
-    topic = "${ROCKETMQ_TOPIC_BET_SETTLEMENTS}",
-    consumerGroup = "${ROCKETMQ_CONSUMER_GROUP}"
+    topic = "${rocketmq.topic.bet-settlements}",
+    consumerGroup = "${rocketmq.consumer.group}"
 )
 public class BetSettlementConsumer implements RocketMQListener<BetSettlementMessage> {
 
