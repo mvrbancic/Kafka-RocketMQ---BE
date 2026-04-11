@@ -2,21 +2,21 @@ spring:
   application:
     name: settlement-service
   datasource:
-    url: ${DB_URL}
-    username: ${DB_USERNAME}
-    password: ${DB_PASSWORD}
-    driver-class-name: ${DB_DRIVER}
+    url: jdbc:h2:mem:betdb
+    username: sa
+    password: password
+    driver-class-name: org.h2.Driver
   jpa:
-    database-platform: ${DB_PLATFORM}
+    database-platform: org.hibernate.dialect.H2Dialect
     hibernate:
       ddl-auto: create-drop
   h2:
     console:
       enabled: true
   kafka:
-    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS}
+    bootstrap-servers: localhost:9092
     consumer:
-      group-id: ${KAFKA_CONSUMER_GROUP_ID}
+      group-id: bet-settlement-group
       auto-offset-reset: earliest
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
       value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
@@ -30,6 +30,6 @@ server:
   port: 8080
 
 rocketmq:
-  name-server: ${ROCKETMQ_NAME_SERVER}
+  name-server: localhost:9876
   producer:
-    group: ${ROCKETMQ_PRODUCER_GROUP}
+    group: bet-settlement-producer-group

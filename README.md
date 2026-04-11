@@ -28,11 +28,7 @@ This starts Kafka, RocketMQ, and their management UIs:
 - **Kafka UI**: http://localhost:8090
 - **RocketMQ Dashboard**: http://localhost:8091
 
-### 2. Configure environment
-
-Copy `.env.example` to `.env` (already done) and verify the defaults are correct.
-
-### 3. Start the service
+### 2. Start the service
 
 ```bash
 ./mvnw spring-boot:run
