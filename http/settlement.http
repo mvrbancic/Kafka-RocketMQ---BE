@@ -1,0 +1,74 @@
+### Base URL variable
+@baseUrl = http://localhost:8080
+
+### Trigger settlement for a single event (Event 1)
+# Publishes an outcome to Kafka → RocketMQ → settles all 20 bets for eventId=1
+# Bets with eventWinnerId=1 → WON, others → LOST
+POST {{baseUrl}}/api/events/outcomes
+Content-Type: application/json
+
+{
+  "eventId": 1,
+  "eventName": "Team A vs Team B",
+  "eventWinnerId": 1
+}
+
+###
+
+### Trigger settlement for Event 2
+POST {{baseUrl}}/api/events/outcomes
+Content-Type: application/json
+
+{
+  "eventId": 2,
+  "eventName": "Team C vs Team D",
+  "eventWinnerId": 1
+}
+
+###
+
+### Trigger settlement for Event 3
+POST {{baseUrl}}/api/events/outcomes
+Content-Type: application/json
+
+{
+  "eventId": 3,
+  "eventName": "Team E vs Team F",
+  "eventWinnerId": 1
+}
+
+###
+
+### Trigger settlement for Event 4
+POST {{baseUrl}}/api/events/outcomes
+Content-Type: application/json
+
+{
+  "eventId": 4,
+  "eventName": "Team G vs Team H",
+  "eventWinnerId": 1
+}
+
+###
+
+### Trigger settlement for Event 5
+POST {{baseUrl}}/api/events/outcomes
+Content-Type: application/json
+
+{
+  "eventId": 5,
+  "eventName": "Team I vs Team J",
+  "eventWinnerId": 1
+}
+
+###
+
+### Validation error example — missing required fields
+POST {{baseUrl}}/api/events/outcomes
+Content-Type: application/json
+
+{
+  "eventId": null,
+  "eventName": "",
+  "eventWinnerId": null
+}
