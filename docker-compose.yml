@@ -56,7 +56,9 @@ services:
       - "10911:10911"
     environment:
       NAMESRV_ADDR: rocketmq-namesrv:9876
-    command: sh mqbroker -n rocketmq-namesrv:9876 autoCreateTopicEnable=true
+    volumes:
+      - ./config/broker.conf:/home/rocketmq/broker.conf
+    command: sh mqbroker -n rocketmq-namesrv:9876 -c /home/rocketmq/broker.conf
 
   # ─── RocketMQ Dashboard (optional but useful for debugging) ──────────────────
   rocketmq-dashboard:
